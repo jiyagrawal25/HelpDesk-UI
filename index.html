@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IREPS Helpdesk</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f5f5ff;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0d47a1;
+      color: white;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .header-title {
+      font-weight: 600;
+      font-size: 20px;
+      flex-grow: 1;
+      margin-left: 16px;
+    }
+    .header-controls button {
+      background: #1565c0;
+      border: none;
+      color: white;
+      border-radius: 20px;
+      width: 36px;
+      height: 36px;
+      font-weight: bold;
+      font-size: 18px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    /* Container */
+    main {
+      max-width: 480px;
+      margin: 16px auto 100px;
+      padding: 0 16px;
+      flex-grow: 1;
+    }
+
+    /* Card */
+    .card {
+      border: 1.5px solid #0d47a1;
+      border-radius: 8px;
+      background: white;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(13, 71, 161, 0.2);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Call Us Section */
+    .call-us {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-icon {
+      background-color: #fdaa3e;
+      border-radius: 50%;
+      padding: 10px;
+      font-size: 18px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 38px;
+      height: 38px;
+    }
+    .phone-number {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .call-button {
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: #1a1a1a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .call-button:hover {
+      color: #0d47a1;
+    }
+
+    /* Buttons */
+    .primary-btn {
+      background-color: #0d47a1;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(13, 71, 161, 0.4);
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .primary-btn:hover,
+    .primary-btn:focus {
+      background-color: #09408c;
+      outline: none;
+    }
+    /* Email section */
+    .email-us {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .email-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-grow: 1;
+      min-width: 180px;
+    }
+    .email-icon {
+      background-color: #29b6f6;
+      border-radius: 50%;
+      padding: 10px;
+      font-size: 18px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 38px;
+      height: 38px;
+    }
+    .email-address {
+      font-weight: 600;
+      font-size: 16px;
+      word-break: break-word;
+    }
+
+    /* FAQs */
+    .faq-item {
+      border-top: 1px solid #0d47a1;
+      padding: 12px 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .faq-item:hover {
+      background-color: #e8f0fe;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #333;
+      border-left: 4px solid #0d47a1;
+      padding-left: 12px;
+      background-color: #f0f6ff;
+      border-radius: 4px;
+    }
+    .chevron {
+      font-size: 14px;
+      user-select: none;
+    }
+
+    /* Operating Hours */
+    .hours {
+      font-size: 15px;
+      line-height: 1.4;
+      color: #444;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 600;
+    }
+    .hours-icon {
+      font-size: 20px;
+      color: #0d47a1;
+    }
+
+    /* WhatsApp */
+    .whatsapp-btn {
+      background-color: #25d366;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(37, 211, 102, 0.4);
+    }
+    .whatsapp-btn:hover {
+      background-color: #1ebe57;
+    }
+
+    /* Feedback */
+    .feedback-text {
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    textarea.feedback-textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 70px;
+      font-size: 14px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+    button.feedback-submit {
+      margin-top: 8px;
+      background-color: #0d47a1;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    button.feedback-submit:hover {
+      background-color: #09408c;
+    }
+
+    /* Announcements */
+    .announcement {
+      background-color: #fff3cd;
+      border: 1.5px solid #ffeeba;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #856404;
+      box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3);
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    }
+    nav.bottom-nav a {
+      color: #222;
+      font-weight: 600;
+      font-size: 12px;
+      text-align: center;
+      flex-grow: 1;
+      padding: 6px 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      user-select: none;
+    }
+    nav.bottom-nav a span.icon {
+      font-size: 20px;
+    }
+    nav.bottom-nav a.active {
+      color: #0d47a1;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      main {
+        margin: 16px 12px 120px;
+      }
+      .call-us,
+      .email-us {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .primary-btn {
+        width: 100%;
+        text-align: center;
+        white-space: normal;
+      }
+      nav.bottom-nav {
+        height: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="menu-icon" aria-label="Open menu" title="Open menu">☰</button>
+  <div class="header-title">IREPS</div>
+  <div class="header-controls">
+    <button aria-label="Toggle language" title="Toggle language">अ</button>
+    <button aria-label="Accessibility options" title="Accessibility options">♿</button>
+  </div>
+</header>
+
+<main>
+  <!-- Call Us Section -->
+  <section class="card" aria-labelledby="callus-title">
+    <h2 id="callus-title">1. Call Us::</h2>
+    <div class="call-us">
+      <div class="phone-info">
+        <div class="phone-icon" aria-hidden="true">📞</div>
+        <span class="phone-number">011-41385200</span>
+      </div>
+      <button class="call-button" onclick="location.href='tel:01141385200';" aria-label="Call now">
+        📞 Call Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Submit Query Section -->
+  <section class="card" aria-labelledby="submitquery-title">
+    <h2 id="submitquery-title">2. Submit Query::</h2>
+    <button class="primary-btn" onclick="alert('Redirecting to Submit Query form...');" aria-label="Submit your query">
+      Click Here
+    </button>
+  </section>
+
+  <!-- Email Support Section -->
+  <section class="card" aria-labelledby="emailsupport-title">
+    <h2 id="emailsupport-title">3. Email Support::</h2>
+    <div class="email-us">
+      <div class="email-info">
+        <div class="email-icon" aria-hidden="true">📧</div>
+        <span class="email-address">support@ireps.gov.in</span>
+      </div>
+      <button class="primary-btn" onclick="location.href='mailto:support@ireps.gov.in';" aria-label="Send email">
+        Send Email
+      </button>
+    </div>
+  </section>
+
+  <!-- Live Chat Section -->
+  <section class="card" aria-labelledby="livechat-title">
+    <h2 id="livechat-title">4. Live Chat::</h2>
+    <button class="primary-btn" onclick="alert('Launching live chat...');" aria-label="Start live chat">
+      💬 Start Live Chat
+    </button>
+  </section>
+
+  <!-- Ticket Status Section -->
+  <section class="card" aria-labelledby="ticketstatus-title">
+    <h2 id="ticketstatus-title">5. Check Ticket Status::</h2>
+    <form onsubmit="event.preventDefault(); alert('Checking ticket status...');" aria-label="Check your ticket status">
+      <input type="text" name="ticket-id" placeholder="Enter Ticket ID" required 
+        style="padding:10px; font-size:16px; border-radius:6px; border:1px solid #0d47a1; width:calc(100% - 118px);" />
+      <button type="submit" class="primary-btn" style="width:100px; margin-left:12px;">Check</button>
+    </form>
+  </section>
+
+  <!-- Operating Hours -->
+  <section class="card" aria-labelledby="hours-title">
+    <h2 id="hours-title">6. Operating Hours::</h2>
+    <p class="hours"><span class="hours-icon" aria-hidden="true">⏰</span> Mon - Fri: 9:00 AM - 6:00 PM</p>
+    <p class="hours"><span class="hours-icon" aria-hidden="true">⏰</span> Sat: 10:00 AM - 2:00 PM</p>
+    <p class="hours"><span class="hours-icon" aria-hidden="true">⏰</span> Sunday & Public Holidays: Closed</p>
+  </section>
+
+  <!-- WhatsApp Contact -->
+  <section class="card" aria-labelledby="whatsapp-title">
+    <h2 id="whatsapp-title">7. Contact via WhatsApp::</h2>
+    <button class="whatsapp-btn" onclick="window.open('https://wa.me/911141385200','_blank');" aria-label="Chat on WhatsApp">
+      📱 Chat with us on WhatsApp
+    </button>
+  </section>
+
+  <!-- Announcements -->
+  <section class="announcement" aria-live="polite">
+    <strong>Announcement:</strong> Due to maintenance, the Helpdesk service will be unavailable on 25th June from 10 AM to 12 PM.
+  </section>
+
+  <!-- FAQs Section -->
+  <section class="card" aria-labelledby="faq-title">
+    <h2 id="faq-title">8. Frequently Asked Questions (FAQs):</h2>
+
+    <div class="faq-item" tabindex="0" role="button" aria-expanded="false" aria-controls="faq1" onclick="toggleFAQ(this);" onkeypress="if(event.key==='Enter'){toggleFAQ(this);}">
+      <div class="faq-question">
+        How to reset my password?
+        <span class="chevron" aria-hidden="true">▼</span>
+      </div>
+      <div class="faq-answer" id="faq1" hidden>
+        To reset your password, go to the login page and click on 'Forgot Password'. Follow the instructions sent to your registered email.
+      </div>
+    </div>
+
+    <div class="faq-item" tabindex="0" role="button" aria-expanded="false" aria-controls="faq2" onclick="toggleFAQ(this);" onkeypress="if(event.key==='Enter'){toggleFAQ(this);}">
+      <div class="faq-question">
+        How to track my orders?
+        <span class="chevron" aria-hidden="true">▼</span>
+      </div>
+      <div class="faq-answer" id="faq2" hidden>
+        Login to your account, go to 'My Orders' section and you can view order status and tracking details.
+      </div>
+    </div>
+
+    <div class="faq-item" tabindex="0" role="button" aria-expanded="false" aria-controls="faq3" onclick="toggleFAQ(this);" onkeypress="if(event.key==='Enter'){toggleFAQ(this);}">
+      <div class="faq-question">
+        What is the refund policy?
+        <span class="chevron" aria-hidden="true">▼</span>
+      </div>
+      <div class="faq-answer" id="faq3" hidden>
+        You can request a refund within 30 days of purchase if the service was not satisfactory. Contact support for assistance.
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="card" aria-labelledby="feedback-title">
+    <h2 id="feedback-title">9. Feedback::</h2>
+    <label for="feedback-textarea" class="feedback-text">Please share your feedback or suggestions:</label>
+    <textarea id="feedback-textarea" class="feedback-textarea" rows="3" placeholder="Type your feedback here..." aria-label="Feedback"></textarea>
+    <button class="feedback-submit" onclick="submitFeedback()">Submit Feedback</button>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <a href="#" aria-current="false">
+    <span class="icon" aria-hidden="true">🏠</span>
+    Home
+  </a>
+  <a href="#" aria-current="false">
+    <span class="icon" aria-hidden="true">👤</span>
+    Login
+  </a>
+  <a href="#" class="active" aria-current="page">
+    <span class="icon" aria-hidden="true">❓</span>
+    Helpdesk
+  </a>
+  <a href="#" aria-current="false">
+    <span class="icon" aria-hidden="true">🔗</span>
+    Links
+  </a>
+</nav>
+
+<script>
+  // Toggle FAQ open/close
+  function toggleFAQ(elem) {
+    const answer = elem.querySelector('.faq-answer');
+    const chevron = elem.querySelector('.chevron');
+    const expanded = elem.getAttribute('aria-expanded') === 'true';
+
+    if (expanded) {
+      elem.setAttribute('aria-expanded', 'false');
+      answer.hidden = true;
+      chevron.textContent = '▼';
+    } else {
+      // Close other FAQs
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if(item !== elem) {
+          item.setAttribute('aria-expanded', 'false');
+          const ans = item.querySelector('.faq-answer');
+          const chev = item.querySelector('.chevron');
+          if(ans) ans.hidden = true;
+          if(chev) chev.textContent = '▼';
+        }
+      });
+
+      elem.setAttribute('aria-expanded', 'true');
+      answer.hidden = false;
+      chevron.textContent = '▲';
+    }
+  }
+
+  // Handle Feedback submission
+  function submitFeedback(){
+    const textarea = document.getElementById('feedback-textarea');
+    const feedback = textarea.value.trim();
+    if(feedback === ""){
+      alert("Please enter some feedback before submitting.");
+      textarea.focus();
+      return;
+    }
+    // TODO: Send this feedback to server
+    alert("Thank you for your feedback!");
+    textarea.value = '';
+  }
+</script>
+
+</body>
+</html>
